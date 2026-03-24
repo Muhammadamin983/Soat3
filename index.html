@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulyator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-purple-900 via-indigo-900 to-blue-900 min-h-screen">
+    <nav class="bg-black/30 backdrop-blur-sm p-4">
+        <ul class="flex justify-center space-x-8">
+            <li><a href="index.html" class="text-white hover:text-yellow-400 font-semibold transition">Kalkulyator</a></li>
+            <li><a href="stopwatch.html" class="text-white hover:text-yellow-400 font-semibold transition">Sekundomer</a></li>
+            <li><a href="clock.html" class="text-white hover:text-yellow-400 font-semibold transition">Soat va Kalendar</a></li>
+        </ul>
+    </nav>
+
+    <div class="flex items-center justify-center min-h-[calc(100vh-80px)]">
+        <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 shadow-2xl">
+            <h1 class="text-3xl font-bold text-white text-center mb-6">Kalkulyator</h1>
+            <input id="display" type="text" readonly 
+                   class="w-80 h-16 bg-white/20 text-white text-right text-3xl rounded-xl mb-4 px-4 border border-white/30">
+            
+            <div class="grid grid-cols-4 gap-3">
+                <button onclick="clearDisplay()" class="col-span-2 bg-red-500 hover:bg-red-600 text-white text-xl font-bold py-4 rounded-xl transition">C</button>
+                <button onclick="deleteLast()" class="bg-gray-500 hover:bg-gray-600 text-white text-xl font-bold py-4 rounded-xl transition">DEL</button>
+                <button onclick="appendOperator('/')" class="bg-orange-500 hover:bg-orange-600 text-white text-xl font-bold py-4 rounded-xl transition">/</button>
+                
+                <button onclick="appendNumber('7')" class="bg-gray-700 hover:bg-gray-600 text-white text-xl font-bold py-4 rounded-xl transition">7</button>
+                <button onclick="appendNumber('8')" class="bg-gray-700 hover:bg-gray-600 text-white text-xl font-bold py-4 rounded-xl transition">8</button>
+                <button onclick="appendNumber('9')" class="bg-gray-700 hover:bg-gray-600 text-white text-xl font-bold py-4 rounded-xl transition">9</button>
+                <button onclick="appendOperator('*')" class="bg-orange-500 hover:bg-orange-600 text-white text-xl font-bold py-4 rounded-xl transition">*</button>
+                
+                <button onclick="appendNumber('4')" class="bg-gray-700 hover:bg-gray-600 text-white text-xl font-bold py-4 rounded-xl transition">4</button>
+                <button onclick="appendNumber('5')" class="bg-gray-700 hover:bg-gray-600 text-white text-xl font-bold py-4 rounded-xl transition">5</button>
+                <button onclick="appendNumber('6')" class="bg-gray-700 hover:bg-gray-600 text-white text-xl font-bold py-4 rounded-xl transition">6</button>
+                <button onclick="appendOperator('-')" class="bg-orange-500 hover:bg-orange-600 text-white text-xl font-bold py-4 rounded-xl transition">-</button>
+                
+                <button onclick="appendNumber('1')" class="bg-gray-700 hover:bg-gray-600 text-white text-xl font-bold py-4 rounded-xl transition">1</button>
+                <button onclick="appendNumber('2')" class="bg-gray-700 hover:bg-gray-600 text-white text-xl font-bold py-4 rounded-xl transition">2</button>
+                <button onclick="appendNumber('3')" class="bg-gray-700 hover:bg-gray-600 text-white text-xl font-bold py-4 rounded-xl transition">3</button>
+                <button onclick="appendOperator('+')" class="bg-orange-500 hover:bg-orange-600 text-white text-xl font-bold py-4 rounded-xl transition">+</button>
+                
+                <button onclick="appendNumber('00')" class="bg-gray-700 hover:bg-gray-600 text-white text-xl font-bold py-4 rounded-xl transition">00</button>
+                <button onclick="appendNumber('0')" class="bg-gray-700 hover:bg-gray-600 text-white text-xl font-bold py-4 rounded-xl transition">0</button>
+                <button onclick="appendNumber('.')" class="bg-gray-700 hover:bg-gray-600 text-white text-xl font-bold py-4 rounded-xl transition">.</button>
+                <button onclick="calculate()" class="bg-green-500 hover:bg-green-600 text-white text-xl font-bold py-4 rounded-xl transition">=</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let display = document.getElementById('display');
+
+        function appendNumber(num) {
+            display.value += num;
+        }
+
+        function appendOperator(op) {
+            display.value += ' ' + op + ' ';
+        }
+
+        function clearDisplay() {
+            display.value = '';
+        }
+
+        function deleteLast() {
+            display.value = display.value.trim().slice(0, -1);
+        }
+
+        function calculate() {
+            try {
+                display.value = eval(display.value);
+            } catch (e) {
+                display.value = 'Xato';
+            }
+        }
+    </script>
+</body>
+</html>
